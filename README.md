@@ -2,7 +2,7 @@
 
 **Smart Learning. Smarter Campus. Powered by AI.**
 
-A full-stack MERN platform that connects **Admins**, **Faculty** and **Students** for academics, attendance, assignments, examinations and communication. It has a built-in Generative AI layer (Anthropic Claude).
+A full-stack MERN platform that connects **Admins**, **Faculty** and **Students** for academics, attendance, assignments, examinations and communication. It has a built-in Generative AI layer that runs on Google Gemini's free tier by default, or on Groq, Ollama or Anthropic Claude.
 
 ## Features
 
@@ -29,7 +29,7 @@ A full-stack MERN platform that connects **Admins**, **Faculty** and **Students*
 
 - **Frontend:** React 19, Vite, Tailwind CSS v4, React Router, Recharts, lucide-react
 - **Backend:** Node.js, Express, Mongoose (MongoDB), JWT auth, bcrypt, helmet, rate limiting
-- **AI:** Anthropic Claude (`claude-opus-5-5`) via the official `@anthropic-ai/sdk`, with structured JSON outputs and server-sent-event streaming
+- **AI:** provider-agnostic service: Google Gemini (free tier, default) or Groq / Ollama through their OpenAI-compatible APIs, or Anthropic Claude via `@anthropic-ai/sdk`; JSON outputs and server-sent-event streaming
 
 ## Getting started
 
@@ -66,8 +66,9 @@ Copy `server/.env.example` to `server/.env`.
 |---|---|
 | `MONGODB_URI` | e.g. `mongodb://127.0.0.1:27017/smartcampus` or a MongoDB Atlas URI. Empty means a temporary in-memory database that is erased on restart. |
 | `JWT_SECRET` | A long random string used to sign login tokens |
-| `ANTHROPIC_API_KEY` | Claude API key. Alternatively sign in with `ant auth login`. |
-| `AI_MODEL` | Defaults to `claude-opus-5-5` |
+| `AI_PROVIDER` | `gemini` (free, default), `groq` (free), `ollama` (local), `openai` (any OpenAI-compatible API, with `AI_BASE_URL`) or `anthropic` (Claude, paid) |
+| `AI_API_KEY` | Key for that provider. Free Gemini key: https://aistudio.google.com/apikey |
+| `AI_MODEL` | Optional. Empty uses the provider default (`gemini-flash-latest` for Gemini). `npm run ai:models` in `server/` lists what your key can use |
 | `ADMIN_REGISTRATION_CODE` | Secret code needed to register as Admin. Empty turns off admin sign-up. |
 | `CLIENT_URL` | Allowed CORS origin (default `http://localhost:5173`) |
 
@@ -80,7 +81,7 @@ server/src
   models/                 User, Department, Course, Attendance, Assignment, Submission, Exam, Announcement
   middleware/             JWT auth + role guard, error handling
   routes/                 REST API: auth, users, departments, courses, attendance, assignments, exams, announcements, dashboard, ai
-  services/ai.js          Claude client: text, JSON-schema and streaming helpers
+  services/ai.js          AI provider layer: text, JSON and streaming helpers
   services/analytics.js   Attendance, results and assignment aggregation
   seed/                   Demo data
 client/src
