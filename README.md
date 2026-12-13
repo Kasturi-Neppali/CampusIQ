@@ -42,6 +42,8 @@ npm run dev              # API on :5000, web app on http://localhost:5173
 
 Set `MONGODB_URI` in `server/.env` to your MongoDB database (for example `mongodb://127.0.0.1:27017/smartcampus`). If it is empty, the server uses a temporary in-memory database (a one-time 600 MB download) that is **erased on every restart**.
 
+To share one database between several computers, use a free MongoDB Atlas cluster: put its connection string (with `/smartcampus` before the `?`) in `MONGODB_URI` on every computer. `npm run db:copy` copies existing data from the local database (`mongodb://127.0.0.1:27017/smartcampus`) into it; it refuses to overwrite a database that already has users unless you add `-- --force`.
+
 ### Registration and roles
 
 Anyone can create an account at **/register** and choose a role:

@@ -8,7 +8,8 @@
     "dev": "node --watch --env-file-if-exists=.env src/index.js",
     "start": "node --env-file-if-exists=.env src/index.js",
     "seed": "node --env-file-if-exists=.env src/seed/run.js",
-    "ai:models": "node --env-file-if-exists=.env src/ai-models.js"
+    "ai:models": "node --env-file-if-exists=.env src/ai-models.js",
+    "db:copy": "node --env-file-if-exists=.env src/copy-db.js"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.20.0",
