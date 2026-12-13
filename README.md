@@ -104,3 +104,14 @@ All routes are under `/api` and need `Authorization: Bearer <token>`, except log
 `/exams` · `PUT /exams/:id/results` · `GET /exams/results/me`
 `/announcements` · `GET /dashboard`
 `POST /ai/chat` (SSE) · `GET /ai/insights/:studentId?` · `POST /ai/quiz` · `POST /ai/feedback/:submissionId` · `POST /ai/announcement` · `POST /ai/study-plan`
+
+## Deploy (Render, free)
+
+The repo includes a `render.yaml` Blueprint: one web service builds the React app and serves it from the Express server, so the whole site runs from one URL.
+
+1. Create a free MongoDB Atlas database and allow access from anywhere (`0.0.0.0/0`). Copy existing data into it with `npm run db:copy` if needed.
+2. On https://render.com choose **New → Blueprint**, connect this GitHub repo and apply it.
+3. Fill in the secrets it asks for: `MONGODB_URI` (Atlas, with `/smartcampus` before the `?`), `ADMIN_REGISTRATION_CODE` and `AI_API_KEY`. `JWT_SECRET` is generated automatically.
+4. Every push to `main` redeploys automatically.
+
+Production mode (`NODE_ENV=production`) refuses to start without `MONGODB_URI`. Free Render services sleep after about 15 minutes idle; the first visit after that takes up to a minute.

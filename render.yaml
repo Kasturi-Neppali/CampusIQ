@@ -1,0 +1,32 @@
+# Render Blueprint: one free web service that runs the API and serves the React app.
+# Render → New → Blueprint → pick this repo. Secrets marked sync:false are asked for once.
+services:
+  - type: web
+    name: smartcampus-ai
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm run build:prod
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      # Don't download the 600 MB in-memory MongoDB during the build; production uses Atlas.
+      - key: MONGOMS_DISABLE_POSTINSTALL
+        value: "1"
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: ADMIN_REGISTRATION_CODE
+        sync: false
+      - key: AI_PROVIDER
+        value: gemini
+      - key: AI_API_KEY
+        sync: false
