@@ -8,7 +8,7 @@
     "dev": "concurrently -n server,client -c blue,magenta \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
     "seed": "npm run seed --prefix server",
     "ai:models": "npm run ai:models --prefix server",
-    "build": "npm run build --prefix client",
+    "build": "npm run build:prod",
     "db:copy": "npm run db:copy --prefix server --",
     "build:prod": "npm install --prefix server --omit=dev && npm install --prefix client --include=dev && npm run build --prefix client",
     "start": "npm start --prefix server"
