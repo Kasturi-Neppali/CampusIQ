@@ -35,7 +35,20 @@ const app = express();
 // Behind a hosting proxy (Render, Railway…) so rate limits see the real client IP.
 if (isProd) app.set('trust proxy', 1);
 app.use(helmet());
-app.use(cors({ origin: process.env.CLIENT_URL || 'http://localhost:5173' }));
+const allowedOrigins = [
+  process.env.CLIENT_URL,
+  isProd ? process.env.RENDER_EXTERNAL_URL : null,
+  isProd ? null : 'http://localhost:5173',
+].filter(Boolean);
+app.use(cors({
+  origin(origin, callback) {
+    if (!origin || allowedOrigins.includes(origin)) {
+      callback(null, true);
+    } else {
+      callback(new Error('Origin not allowed by CORS'));
+    }
+  },
+}));
 app.use(express.json({ limit: '1mb' }));
 if (process.env.NODE_ENV !== 'test') app.use(morgan(isProd ? 'tiny' : 'dev'));
 
